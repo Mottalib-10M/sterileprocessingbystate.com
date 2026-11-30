@@ -64,7 +64,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   return (
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
-      <div className="mt-3 grid gap-5 sm:grid-cols-2">
+      {/* Un seul champ face à un long tableau (9 sections) : résultat sous le champ, sinon 336 px de vide sous le formulaire (2026-11-30). */}
+      <div className={`mt-3 grid gap-5 ${visibles.length <= 1 && out.rows.length > 4 ? '' : 'sm:grid-cols-2'}`}>
         <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
           {visibles.filter((i) => !i.avance).map(champ)}
           {avances.length > 0 && (
@@ -94,9 +95,10 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
               ? <tr key={l}><td colSpan={2} className="py-1.5 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}<span className="block font-medium text-navy-900 hyphens-none">{x}</span></td></tr>
               : <tr key={l}><td className="py-1.5 pr-3 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>))}
           </tbody></table>
-          {out.note && <p className="mt-2 text-xs text-navy-500">{out.note}</p>}
         </div>
       </div>
+      {/* Note sous les deux colonnes (2026-11-30) : dans la colonne résultat, un long texte étroit laissait un grand vide sous le formulaire. */}
+      {out.note && <p className="mt-3 text-xs text-navy-500">{out.note}</p>}
       {lien && <a data-lien-reponse={go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
     </div>
   );

@@ -44,7 +44,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webApplicationSch
 const resume = `A sterile processing technician, called a central service technician in most laws, reprocesses the reusable instruments of hospitals and surgery centers: cleaning, inspecting, packaging, sterilizing, storing and delivering them. No state issues its own license for the job. What exists is a national credential, the CRCST of the Healthcare Sterile Processing Association (HSPA) or the CSPDT of the Certification Board for Sterile Processing and Distribution (CBSPD), and seven states with a law or rule that makes one of them a condition of employment within a set time after hire. ${nInForce.charAt(0).toUpperCase() + nInForce.slice(1)} apply it today; ${mn.name}'s reaches people hired from ${h.date(mn.bitesFrom ?? mn.effective)}. The finder above tells you which law applies in your state, from when and what it asks. Every date, fee and rule on this site links to the statute, rule or handbook where it was read, on ${h.read}. This site is independent: it is not HSPA, the CBSPD or a state agency.`;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={jsonLd} faqs={faqs} breadcrumbs={[]}>
-  <header class="mb-3">
+  <header slot="bandeau" class="mb-3">
     <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-accent-600">Central service · sterile processing · 50 states and DC</p>
     <h1 class="mt-0 text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Sterile processing technician rules in your state</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{nTexts.charAt(0).toUpperCase() + nTexts.slice(1)} states require sterile processing technicians, who clean and sterilize the instruments hospitals reuse, to hold a national certificate: {nInForce} apply it today, and {mn.name} starts with people hired from {h.date(mn.bitesFrom ?? mn.effective)}. Pick your state for your answer: a new hire gets {st('pennsylvania').graceMonths} to {st('new-jersey').graceMonths} months to earn the certificate.</p>
@@ -58,7 +58,7 @@ const resume = `A sterile processing technician, called a central service techni
     </div>
     <p data-chrome data-independant class="mt-1 text-xs font-medium text-navy-600">{ui.independent}</p>
   </header>
-  <div data-outil id="calculator" class="mb-4 scroll-mt-20"><Tool tool={{ kind: 'states', props: { state: 'Pennsylvania' } }} primary={true} seedKey="home" /></div>
+  <div slot="bandeau" data-outil id="calculator" class="mb-4 scroll-mt-20"><Tool tool={{ kind: 'states', props: { state: 'Pennsylvania' } }} primary={true} seedKey="home" /></div>
   <p class="mb-4 text-sm"><a href="#steps" class="font-medium text-accent-700 underline">New to this job? The five steps to get certified →</a></p>
   <Clamp text={resume} id="clamp-home" lang={lang} class="mb-3" />
   <p class="mb-8 text-sm text-navy-600">State texts, fees and exam rules checked on <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-US')}</time> · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How we read the laws</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">About this site</a></p>

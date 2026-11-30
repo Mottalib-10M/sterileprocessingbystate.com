@@ -12,7 +12,7 @@ const s = (k: Parameters<typeof h.src>[0], t: string) => h.src(k, t);
 const rows = domainsOf('crcst').map((d) => [`${d.code}. ${d.name}`, d.items, h.num(h.inPool(d.code))]);
 ---
 <PageLayout title="Method: how state rules, fees and questions are checked" description="How we read the seven state laws on central service technicians, date each rule and fee, compute deadlines after hire, and write the CRCST practice questions." lang={lang} jsonLd={[articleSchema({ title: 'How the state rules, fees and questions are checked', description: 'Method of Sterile Processing By State', path: route('method', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path: route('method', lang) }])]} breadcrumbs={[{ label: 'Method' }]}>
-  <header class="mb-6"><p class="mb-1 text-xs font-semibold uppercase tracking-wide text-accent-600">Method</p><h1 class="mt-0 text-3xl font-bold text-navy-900 md:text-4xl">How the state rules, fees and questions are checked</h1></header>
+  <header slot="bandeau" class="mb-6"><p class="mb-1 text-xs font-semibold uppercase tracking-wide text-accent-600">Method</p><h1 class="mt-0 text-3xl font-bold text-navy-900 md:text-4xl">How the state rules, fees and questions are checked</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>All pages and calculators read two files: a parameter file holding the state rules, the exam formats, the fees and the statistics read on {h.read}, and a bank of practice questions. No page types a date or a fee by hand, so a change in a law or a handbook is made once and every page follows.</p>
     <h2>1. State laws</h2>

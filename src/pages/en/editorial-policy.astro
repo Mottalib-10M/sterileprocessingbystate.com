@@ -6,8 +6,8 @@ import { displayDate } from '../../lib/format';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy of ${SITE_NAMES[lang]}: sources and corrections`} description="Which statutes, rules and certification documents Sterile Processing By State relies on, how its practice questions are written, which sources it refuses and how mistakes are fixed." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Editorial and corrections policy</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial and corrections policy</h1>
     <p>A new sterile processing technician often has a job that depends on being certified within a set number of months. A wrong date or a wrong fee costs money and time, so every rule here points to the text it was read in, and every question to the outline section it was written for.</p>
     <h2>Who is responsible</h2><p>{AUTHOR_NAME}, reachable at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>What we read</h2>
