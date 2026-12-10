@@ -22,7 +22,7 @@ export default definePage({
 <h2>CRCST pass rate year by year</h2>
 ${h.statsTable('crcst', `HSPA certification statistics, read on ${h.read}. Pass rate computed by us from the counts.`)}
 <h2>CSPDT pass rate for comparison</h2>
-${h.statsTable('cspdt', `CBSPD exam and certification statistics, read on ${h.read}. Pass rate computed by us.`)}
+${h.statsTable('cspdt', `CBSPD exam and certification statistics, read on ${h.read}. Pass rate computed by us from the counts and rounded; the CBSPD rounds down, for example 48.1% for 2025.`)}
 <h2>Reading the numbers</h2>
 <p>A pass rate near two thirds means that one candidate in three leaves without the credential, and each of them pays the full fee to try again after six weeks. The safest reading for your own plan is that an unprepared first attempt is a real risk. Practice by section until your scores are steady, then take a ${h.a('crcst-mock-exam', 'timed mock')}. ${h.calc2('The second calculator on this page')} gives the earliest retake date and the money spent if it goes wrong.</p>`,
   },

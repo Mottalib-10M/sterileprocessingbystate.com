@@ -21,6 +21,7 @@ export default definePage({
     body: (h) => `
 <h2>CBSPD certification: testing windows and deadlines</h2>
 ${h.table(['Exam week', 'Application deadline', 'Status'], h.windows().map((w) => [`${h.date(w.start)} to ${h.date(w.end)}`, h.date(w.deadline), w.status === 'next' ? '<strong>Next</strong>' : w.status === 'later' ? 'Open' : 'Past']), `CBSPD technician exam page, read on ${h.read}; the next window comes first, past ones last. Later 2027 windows were not yet published.`, ['l', 'l', 'l'])}
+<p>${h.calc1('The calculator at the top of this page')} starts from an application ready in December 2026. The ${h.src('cbspd_tech', 'CBSPD technician page')} says the application for the February 1 to 6, 2027 week is posted in the first week of January 2027, so a file for that week can only be printed and mailed between early January and the January 26 deadline.</p>
 <p>After your application is accepted, you receive an email or postcard explaining how to book a date and test site within the window. If nothing arrives seven days before the window, call the CBSPD office. You can withdraw up to two weeks before the window, minus a ${h.usd(h.D.withdrawFee)} administrative fee, or move to the next window up to 48 hours ahead; a no-show gets neither refund nor transfer.</p>
 <h2>The four eligibility routes</h2>
 <ol>${(h.D.eligibility as string[]).map((e) => `<li>${e}.</li>`).join('')}</ol>

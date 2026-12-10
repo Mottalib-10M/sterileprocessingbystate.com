@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+// Date du dernier commit qui touche src/ (scripts/date-maj.mjs, MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of state-by-state rules, cost calculators and practice questions for sterile processing technicians, written from the statutes and the two certification bodies' own documents"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the state laws on central service technicians (New York, New Jersey, Connecticut, Pennsylvania, Tennessee, Delaware, Minnesota) on the legislature or health department sites, with their effective dates, and the published documents of the two certification bodies: the HSPA Certification Handbook, the CRCST content outline and pass statistics, the CBSPD technician page, candidate bulletin and statistics. Every fee, deadline and rule links to the page it was read on, with the date. Practice questions are written by Radif Partners. Radif Partners is not HSPA, the CBSPD, a school, an employer or a state agency, and it sells nothing."};
