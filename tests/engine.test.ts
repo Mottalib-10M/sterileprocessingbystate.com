@@ -74,7 +74,9 @@ describe('rules', () => {
   it('next CBSPD window', () => {
     expect(nextWindow('2026-11-13').start).toBe('2027-02-01');
     expect(nextWindow('2026-04-01').deadline).toBe('2026-04-28');
-    expect(nextWindow('2027-06-01').known).toBe(false);
+    expect(nextWindow('2027-06-01').start).toBe('2027-08-02');
+    expect(nextWindow('2027-03-01').deadline).toBe('2027-04-27');
+    expect(nextWindow('2027-11-01').known).toBe(false);
   });
   it('retake after six weeks', () => { expect(crcstRetake('2026-11-01', 1).earliest).toBe('2026-12-13'); });
   it('pass rates from the counts', () => { expect(passRate('crcst', 2025).total).toBe(15369); expect(Math.round(passRate('crcst', 2025).rate * 1000)).toBe(656); });

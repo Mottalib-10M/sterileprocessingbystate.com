@@ -165,8 +165,8 @@ const SPECS: Record<string, () => MiniSpec> = {
       return w.known ? {
         head: ['Next exam week', `${dateL(w.start!)} to ${dateL(w.end!)}`],
         rows: [['Mailed application must arrive by', dateL(w.deadline!)], ['Exam fee', `${money(CSPDT.feeWeb)}`], ['Results for a pass', `certificate within ${CSPDT.resultsWeeks} weeks of the window`]],
-        note: 'The CBSPD application is printed and mailed, not filed online. Windows after February 2027 were not yet published when we read the page.',
-      } : { head: ['Next exam week', 'Not published yet'], rows: [['Last window we read', 'February 1 to 6, 2027']], note: 'The CBSPD posts each year’s windows on its technician exam page.' };
+        note: 'The CBSPD application is printed and mailed, not filed online. Windows after November 2027 were not yet published when we read the page.',
+      } : { head: ['Next exam week', 'Not published yet'], rows: [['Last window we read', `${dateL(CSPDT.windows2027.at(-1)![0])} to ${dateL(CSPDT.windows2027.at(-1)![1])}`]], note: 'The CBSPD posts each year’s windows on its technician exam page.' };
     },
   }),
   retake: () => ({
